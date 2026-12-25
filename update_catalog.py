@@ -11,6 +11,9 @@ import zipfile
 from datetime import datetime, timezone
 
 TOKEN = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+# Known-bad release pin: ElKerninoStuff v0.1.3 instant-KP report (issue #14).
+# Set to "" to resume auto-latest after a fixed release is out.
+KSTUFF_PIN = "v0.1.2"
 OWNER = "funniman23"
 REPO = "ps5-payload-auto"
 BRANCH = "main"
@@ -77,7 +80,10 @@ def main():
     payloads = []
 
     # --- ElKerninoStuff (Fenix46/kstuff-ng-14.23) ---
-    rel = latest_release("Fenix46/kstuff-ng-14.23")
+    if KSTUFF_PIN:
+        rel = api(f"/repos/Fenix46/kstuff-ng-14.23/releases/tags/{KSTUFF_PIN}")
+    else:
+        rel = latest_release("Fenix46/kstuff-ng-14.23")
     tag = rel["tag_name"]
     asset = pick_elf_asset(rel, "kstuff.elf")
     if not asset:
@@ -92,7 +98,7 @@ def main():
         "name": "ElKerninoStuff",
         "filename": f"ElKerninoStuff_{clean_tag(tag)}.elf",
         "url": asset["browser_download_url"],
-        "description": f"ElKerninoStuff {tag} — Fenix46 kstuff-ng for PS5 14.xx (FPKG/FSELF, 14.00–14.42 profiles, 14.23 SetEndTime bypass)",
+        "description": f"ElKerninoStuff {tag} — Fenix46 kstuff-ng for PS5 14.23 no-TF (FPKG/FSELF, 14.20–14.23 profiles)" + (" [pinned: 0.1.3 skipped, KP issue #14]" if KSTUFF_PIN else ""),
         "version": tag,
         "last_update": release_date(rel),
         "category": "Kernel & FPKG",
