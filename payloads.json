@@ -16,20 +16,6 @@
       "details_url": "https://raw.githubusercontent.com/Fenix46/kstuff-ng-14.xx/main/README.md"
     },
     {
-      "id": "kstuff-fastrace",
-      "name": "kstuff-ng-fastrace",
-      "filename": "kstuff-ng-fastrace_v1.0.elf",
-      "url": "https://github.com/eymenhuda/kstuff-ng-fastrace/releases/download/kstuff-ng-fastrace-v1.0/kstuff-ng-fastrace.elf",
-      "description": "kstuff-ng-fastrace v1.0 - fast-race fork of ElKerninoStuff v0.1.3 (PS5 14.00-14.42, ~20s FPKG install)",
-      "version": "v1.0",
-      "last_update": "2026-12-25",
-      "category": "Kernel & FPKG",
-      "checksum": "20fcc7518c2d883bc7834f3707f68449fe4197d9f1f291d777c03ce25a9ffbc6",
-      "author": "eymenhuda",
-      "source": "https://github.com/eymenhuda/kstuff-ng-fastrace/releases",
-      "details_url": "https://raw.githubusercontent.com/eymenhuda/kstuff-ng-fastrace/main/README.md"
-    },
-    {
       "id": "shadowmountplus",
       "name": "ShadowMountPlus",
       "filename": "ShadowMountPlus_1.7beta14a.elf",
