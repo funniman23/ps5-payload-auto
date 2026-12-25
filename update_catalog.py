@@ -159,8 +159,34 @@ def main():
         "details_url": "https://raw.githubusercontent.com/drakmor/ShadowMountPlus/main/README.md",
     })
 
+    # --- ps5-discord-ng (geodox) ---
+    rel = latest_stable_release("geodox/ps5-discord-ng")
+    tag = rel["tag_name"]
+    asset = pick_elf_asset(rel, "ps5-discord-ng.elf")
+    if not asset:
+        raise RuntimeError("ps5-discord-ng release has no .elf asset")
+    digest = asset.get("digest") or ""
+    if digest.startswith("sha256:"):
+        checksum = digest.split(":", 1)[1]
+    else:
+        checksum = sha256_bytes(fetch(asset["browser_download_url"]))
+    payloads.append({
+        "id": "ps5-discord-ng",
+        "name": "ps5-discord-ng",
+        "filename": "ps5-discord-ng.elf",
+        "url": asset["browser_download_url"],
+        "description": f"Discord NG {tag} ({rel.get('name') or tag}) \u2014 Game Base Discord voice chat without PSN, voice overlay and Go Live streaming (up to 4K60) with DAVE E2EE",
+        "version": tag,
+        "last_update": release_date(rel),
+        "category": "Social",
+        "checksum": checksum,
+        "author": "geodox",
+        "source": "https://github.com/geodox/ps5-discord-ng/releases",
+        "details_url": "https://raw.githubusercontent.com/geodox/ps5-discord-ng/main/README.md",
+    })
+
     catalog = {
-        "name": "funniman auto (ElKerninoStuff + SMP)",
+        "name": "funniman auto (ElKerninoStuff + SMP + Discord NG)",
         "payloads": payloads,
     }
     with open("payloads.json", "w", encoding="utf-8") as f:
