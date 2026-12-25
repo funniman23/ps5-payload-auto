@@ -51,6 +51,15 @@ def latest_release(repo):
     return rels[0]
 
 
+def latest_stable_release(repo):
+    rels = api(f"/repos/{repo}/releases?per_page=30")
+    rels = [r for r in rels if not r.get("draft") and not r.get("prerelease") and r.get("published_at")]
+    rels.sort(key=lambda r: r["published_at"], reverse=True)
+    if not rels:
+        raise RuntimeError(f"no stable releases for {repo}")
+    return rels[0]
+
+
 def release_date(rel):
     return rel["published_at"][:10]
 
@@ -106,6 +115,34 @@ def main():
         "author": "Fenix46",
         "source": "https://github.com/Fenix46/kstuff-ng-14.23/releases",
         "details_url": "https://raw.githubusercontent.com/Fenix46/kstuff-ng-14.23/main/README.md",
+    })
+
+    # --- kstuff-ng-fastrace (eymenhuda) ---
+    rel = latest_stable_release("eymenhuda/kstuff-ng-fastrace")
+    tag = rel["tag_name"]
+    asset = pick_elf_asset(rel, "kstuff-ng-fastrace.elf")
+    if not asset:
+        raise RuntimeError("kstuff-ng-fastrace release has no .elf asset")
+    digest = asset.get("digest") or ""
+    if digest.startswith("sha256:"):
+        checksum = digest.split(":", 1)[1]
+    else:
+        checksum = sha256_bytes(fetch(asset["browser_download_url"]))
+    m = re.search(r"(\d+(?:\.\d+)+)", tag)
+    ver = ("v" + m.group(1)) if m else tag
+    payloads.append({
+        "id": "kstuff-fastrace",
+        "name": "kstuff-ng-fastrace",
+        "filename": f"kstuff-ng-fastrace_{clean_tag(ver)}.elf",
+        "url": asset["browser_download_url"],
+        "description": f"kstuff-ng-fastrace {ver} - fast-race fork of ElKerninoStuff v0.1.3 (PS5 14.00-14.42, ~20s FPKG install)",
+        "version": ver,
+        "last_update": release_date(rel),
+        "category": "Kernel & FPKG",
+        "checksum": checksum,
+        "author": "eymenhuda",
+        "source": "https://github.com/eymenhuda/kstuff-ng-fastrace/releases",
+        "details_url": "https://raw.githubusercontent.com/eymenhuda/kstuff-ng-fastrace/main/README.md",
     })
 
     # --- ShadowMountPlus (drakmor) ---
