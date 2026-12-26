@@ -181,7 +181,7 @@ def main():
     })
 
     catalog = {
-        "name": "funniman auto (ElKerninoStuff + SMP + Discord NG)",
+        "name": "funniman auto (kstuff-ng 14xx + SMP + Discord NG)",
         "payloads": payloads,
     }
     with open("payloads.json", "w", encoding="utf-8") as f:
