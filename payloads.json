@@ -3,17 +3,17 @@
   "payloads": [
     {
       "id": "elkerninostuff",
-      "name": "ElKerninoStuff",
-      "filename": "ElKerninoStuff_v0.1.5.elf",
-      "url": "https://github.com/Fenix46/kstuff-ng-14.xx/releases/download/v0.1.5/kstuff.elf",
-      "description": "ElKerninoStuff v0.1.5 \u2014 Fenix46 kstuff-ng for PS5 14.xx no-TF (FPKG/FSELF, 14.00\u201314.42 profiles, fastrace PR #17)",
-      "version": "v0.1.5",
+      "name": "kstuff-ng 14.xx",
+      "filename": "kstuff-ng_14xx_v1.06.elf",
+      "url": "https://github.com/EchoStretch/kstuff-ng/releases/download/v1.06/kstuff-14xx.elf",
+      "description": "kstuff-ng v1.06 by EchoStretch \u2014 FPKG/FSELF kernel patches for PS5 14.00\u201314.42 (kstuff-14xx build)",
+      "version": "v1.06",
       "last_update": "2026-12-26",
       "category": "Kernel & FPKG",
-      "checksum": "0c6c39e512a52aba6f5075dbb699a60aa76f9848e13e4f323e7f4115c577a7c2",
-      "author": "Fenix46",
-      "source": "https://github.com/Fenix46/kstuff-ng-14.xx/releases",
-      "details_url": "https://raw.githubusercontent.com/Fenix46/kstuff-ng-14.xx/main/README.md"
+      "checksum": "4774ca67f714d2ea2e26b7cd24f59ea949ecf51ecd3545908e84b903046df002",
+      "author": "EchoStretch",
+      "source": "https://github.com/EchoStretch/kstuff-ng/releases",
+      "details_url": "https://raw.githubusercontent.com/EchoStretch/kstuff-ng/main/README.md"
     },
     {
       "id": "shadowmountplus",
