@@ -85,13 +85,13 @@ def main():
     os.makedirs("files", exist_ok=True)
     payloads = []
 
-    # --- ElKerninoStuff (Fenix46/kstuff-ng-14.xx) ---
-    # Always track the latest stable upstream release automatically; no manual pin bumps.
-    rel = latest_stable_release("Fenix46/kstuff-ng-14.xx")
+    # --- kstuff-ng 14.xx (EchoStretch) ---
+    # Always track EchoStretch's latest stable release; use the 14.xx ELF asset.
+    rel = latest_stable_release("EchoStretch/kstuff-ng")
     tag = rel["tag_name"]
-    asset = pick_elf_asset(rel, "kstuff.elf")
+    asset = pick_elf_asset(rel, "kstuff-14xx.elf")
     if not asset:
-        raise RuntimeError("ElKerninoStuff release has no .elf asset")
+        raise RuntimeError("EchoStretch/kstuff-ng release has no kstuff-14xx.elf asset")
     digest = asset.get("digest") or ""
     if digest.startswith("sha256:"):
         checksum = digest.split(":", 1)[1]
@@ -99,17 +99,17 @@ def main():
         checksum = sha256_bytes(fetch(asset["browser_download_url"]))
     payloads.append({
         "id": "elkerninostuff",
-        "name": "ElKerninoStuff",
-        "filename": f"ElKerninoStuff_{clean_tag(tag)}.elf",
+        "name": "kstuff-ng 14.xx",
+        "filename": f"kstuff-ng_14xx_{clean_tag(tag)}.elf",
         "url": asset["browser_download_url"],
-        "description": f"ElKerninoStuff {tag} — Fenix46 kstuff-ng for PS5 14.xx no-TF (FPKG/FSELF, 14.00–14.42 profiles, fastrace PR #17)",
+        "description": f"kstuff-ng {tag} by EchoStretch — FPKG/FSELF kernel patches for PS5 14.00–14.42 (kstuff-14xx build)",
         "version": tag,
         "last_update": release_date(rel),
         "category": "Kernel & FPKG",
         "checksum": checksum,
-        "author": "Fenix46",
-        "source": "https://github.com/Fenix46/kstuff-ng-14.xx/releases",
-        "details_url": "https://raw.githubusercontent.com/Fenix46/kstuff-ng-14.xx/main/README.md",
+        "author": "EchoStretch",
+        "source": "https://github.com/EchoStretch/kstuff-ng/releases",
+        "details_url": "https://raw.githubusercontent.com/EchoStretch/kstuff-ng/main/README.md",
     })
 
     # --- ShadowMountPlus (drakmor) ---
