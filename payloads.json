@@ -2,7 +2,7 @@
   "name": "funniman auto (kstuff-ng 14xx + SMP + Discord NG)",
   "payloads": [
     {
-      "id": "elkerninostuff",
+      "id": "kstuff-ng-14xx",
       "name": "kstuff-ng 14.xx",
       "filename": "kstuff-ng_14xx_v1.06.elf",
       "url": "https://github.com/EchoStretch/kstuff-ng/releases/download/v1.06/kstuff-14xx.elf",
