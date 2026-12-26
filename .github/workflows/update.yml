@@ -2,11 +2,15 @@ name: Update Payload Catalog
 
 on:
   schedule:
-    - cron: "15 * * * *"
+    - cron: "*/15 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: update-payload-catalog
+  cancel-in-progress: false
 
 jobs:
   update:
