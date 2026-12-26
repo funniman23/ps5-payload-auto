@@ -11,9 +11,9 @@ import zipfile
 from datetime import datetime, timezone
 
 TOKEN = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
-# Pinned to v0.1.4 (ElKerninoStuff 0.1.4 = 0.1.3 + eymenhuda fastrace PR #17).
+# Pinned to v0.1.5 (rest-mode wake KP fix + legacy PS4 FPKG mount fix; includes fastrace PR #17).
 # Upstream issue #14 (0.1.3 retail-game KP) is still open; keep pin explicit.
-KSTUFF_PIN = "v0.1.4"
+KSTUFF_PIN = "v0.1.5"
 OWNER = "funniman23"
 REPO = "ps5-payload-auto"
 BRANCH = "main"
