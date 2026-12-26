@@ -98,7 +98,7 @@ def main():
     else:
         checksum = sha256_bytes(fetch(asset["browser_download_url"]))
     payloads.append({
-        "id": "elkerninostuff",
+        "id": "kstuff-ng-14xx",
         "name": "kstuff-ng 14.xx",
         "filename": f"kstuff-ng_14xx_{clean_tag(tag)}.elf",
         "url": asset["browser_download_url"],
