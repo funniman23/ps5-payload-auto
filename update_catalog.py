@@ -11,9 +11,6 @@ import zipfile
 from datetime import datetime, timezone
 
 TOKEN = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
-# Pinned to v0.1.5 (rest-mode wake KP fix + legacy PS4 FPKG mount fix; includes fastrace PR #17).
-# Upstream issue #14 (0.1.3 retail-game KP) is still open; keep pin explicit.
-KSTUFF_PIN = "v0.1.5"
 OWNER = "funniman23"
 REPO = "ps5-payload-auto"
 BRANCH = "main"
@@ -89,10 +86,8 @@ def main():
     payloads = []
 
     # --- ElKerninoStuff (Fenix46/kstuff-ng-14.xx) ---
-    if KSTUFF_PIN:
-        rel = api(f"/repos/Fenix46/kstuff-ng-14.xx/releases/tags/{KSTUFF_PIN}")
-    else:
-        rel = latest_release("Fenix46/kstuff-ng-14.xx")
+    # Always track the latest stable upstream release automatically; no manual pin bumps.
+    rel = latest_stable_release("Fenix46/kstuff-ng-14.xx")
     tag = rel["tag_name"]
     asset = pick_elf_asset(rel, "kstuff.elf")
     if not asset:
@@ -107,7 +102,7 @@ def main():
         "name": "ElKerninoStuff",
         "filename": f"ElKerninoStuff_{clean_tag(tag)}.elf",
         "url": asset["browser_download_url"],
-        "description": f"ElKerninoStuff {tag} — Fenix46 kstuff-ng for PS5 14.xx no-TF (FPKG/FSELF, 14.00–14.42 profiles, fastrace PR #17)" + (" [pinned]" if KSTUFF_PIN else ""),
+        "description": f"ElKerninoStuff {tag} — Fenix46 kstuff-ng for PS5 14.xx no-TF (FPKG/FSELF, 14.00–14.42 profiles, fastrace PR #17)",
         "version": tag,
         "last_update": release_date(rel),
         "category": "Kernel & FPKG",
