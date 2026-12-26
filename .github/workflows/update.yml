@@ -1,4 +1,4 @@
-﻿name: Update Payload Catalog
+name: Update Payload Catalog
 
 on:
   schedule:
