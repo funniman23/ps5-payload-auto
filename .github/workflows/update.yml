@@ -21,25 +21,14 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 update_catalog.py
-      - name: Check catalog changes
-        id: changes
-        run: |
-          git add payloads.json files
-          if git diff --cached --quiet; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-          fi
-      - name: Push notification
-        if: steps.changes.outputs.changed == 'true'
-        continue-on-error: true
-        env:
-          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-        run: python3 notify_update.py
       - name: Commit changes
-        if: steps.changes.outputs.changed == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update payload catalog"
-          git push
+          git add payloads.json files
+          if git diff --cached --quiet; then
+            echo "No catalog changes"
+          else
+            git commit -m "Update payload catalog"
+            git push
+          fi
